@@ -17,7 +17,10 @@ export default async function Portfolio() {
             <div className="flex items-start gap-6">
               <img
                 src="https://avatars.githubusercontent.com/u/56516450?v=4"
-                alt="Evan Morvan avatar"
+                alt="Evan MORVAN's GitHub avatar"
+                width={64}
+                height={64}
+                fetchPriority="high"
                 className="w-16 h-16 rounded-full bg-neutral-200 dark:bg-neutral-800 object-cover"
               />
               <div className="flex-1">
@@ -28,6 +31,9 @@ export default async function Portfolio() {
                     <ThemeToggle />
                   </div>
                 </div>
+                <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
+                  Backend and distributed systems engineer building secure developer infrastructure.
+                </p>
                 <div className="text-sm text-gray-600 dark:text-gray-300">
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-1">
@@ -51,9 +57,9 @@ export default async function Portfolio() {
           <section id="about">
             <div className="space-y-8">
               <div>
-                <h1 className="text-2xl font-medium mb-4">
+                <h2 className="text-2xl font-medium mb-4">
                   <span className="text-neutral-400 dark:text-neutral-500"># </span>About
-                </h1>
+                </h2>
                 <div className="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
                   <p>
                     <Age />-year-old engineer building Qomro, a global developer platform, while apprenticing at Amadeus, which powers 40% of the world's airline reservations. Passionate about backend architecture and real-time systems.
@@ -66,9 +72,9 @@ export default async function Portfolio() {
           {/* Work Section */}
           <section id="work">
             <div className="space-y-8">
-              <h1 className="text-2xl font-medium">
+              <h2 className="text-2xl font-medium">
                 <span className="text-neutral-400 dark:text-neutral-500"># </span>Work
-              </h1>
+              </h2>
 
               <div className="space-y-8">
                 <div>
@@ -154,9 +160,9 @@ export default async function Portfolio() {
           {/* Projects Section */}
           <section id="projects">
             <div className="space-y-8">
-              <h1 className="text-2xl font-medium">
+              <h2 className="text-2xl font-medium">
                 <span className="text-neutral-400 dark:text-neutral-500"># </span>Projects
-              </h1>
+              </h2>
 
               <div className="space-y-6">
                 <div>
@@ -182,9 +188,14 @@ export default async function Portfolio() {
           {/* Blog Section */}
           <section id="blog">
             <div className="space-y-8">
-              <h1 className="text-2xl font-medium">
-                <span className="text-neutral-400 dark:text-neutral-500"># </span>Blog
-              </h1>
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="text-2xl font-medium">
+                  <span className="text-neutral-400 dark:text-neutral-500"># </span>Blog
+                </h2>
+                <Link href="/blog" className="text-sm text-gray-600 dark:text-gray-400 hover:underline underline-offset-4">
+                  All articles →
+                </Link>
+              </div>
 
               <div className="space-y-6">
                 {posts.map((post) => (
@@ -196,9 +207,9 @@ export default async function Portfolio() {
                       >
                         {post.title}
                       </Link>
-                      <span className="text-sm text-gray-500 dark:text-gray-400 font-mono flex-shrink-0">
-                        {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-                      </span>
+                      <time dateTime={post.publishedAt} className="text-sm text-gray-500 dark:text-gray-400 font-mono flex-shrink-0">
+                        {new Date(`${post.publishedAt}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}
+                      </time>
                     </div>
                   </div>
                 ))}
@@ -209,9 +220,9 @@ export default async function Portfolio() {
           {/* Socials Section */}
           <section id="socials">
             <div className="space-y-8">
-              <h1 className="text-2xl font-medium">
+              <h2 className="text-2xl font-medium">
                 <span className="text-neutral-400 dark:text-neutral-500"># </span>Socials
-              </h1>
+              </h2>
 
               <div className="flex flex-wrap gap-3">
                 <a
