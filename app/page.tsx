@@ -167,23 +167,6 @@ export default async function Portfolio() {
               <div className="space-y-6">
                 <div>
                   <a
-                    href="https://qomro.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block group"
-                  >
-                    <h3 className="font-medium mb-2 group-hover:underline underline-offset-4 decoration-2 transition-all duration-200">
-                      Qomro Platform
-                    </h3>
-                    <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-                      Global developer platform with edge computing, Firecracker microVMs, and Kubernetes orchestration
-                      for secure global code deployment.
-                    </p>
-                  </a>
-                </div>
-
-                <div>
-                  <a
                     href="https://cve.day"
                     target="_blank"
                     rel="noopener noreferrer"
